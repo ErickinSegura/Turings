@@ -1,163 +1,73 @@
-# Turings (τ) 🪙
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/portada-oscuro.svg">
+  <img src=".github/readme/portada-claro.svg" alt="Turings" width="100%">
+</picture>
+</p>
 
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
-[![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)](https://firebase.google.com/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+Plataforma donde los estudiantes ganan una moneda virtual por participar en clase y la canjean por beneficios académicos.
 
-Plataforma de gamificación educativa para la gestión de la moneda virtual "Turings" en entornos académicos.
+<p>
+<picture>
+  <source media="(max-width: 600px)" srcset=".github/readme/tecnologias-movil.svg">
+  <img src=".github/readme/tecnologias.svg" alt="React, Firebase, Tailwind CSS">
+</picture>
+</p>
 
-![Captura de Turings](https://raw.githubusercontent.com/ErickinSegura/Turings/master/.github/README_IMG/ss.png)
+[Ver la plataforma](https://turings-theta.vercel.app) · [Cómo correrlo](#como-correrlo) · [Reportar un problema](https://github.com/ErickinSegura/Turings/issues)
 
-## 🚀 Características principales
-- Sistema de gestión de la moneda virtual "Turings"
-- Canje de Turings por beneficios académicos:
-  - Extensiones de tiempo para proyectos
-  - Bonificaciones en calificaciones
-  - Otros beneficios personalizables
-- Panel de control para administración docente
-- Historial transaccional detallado
-- Sistema de seguimiento de progreso estudiantil
+![Inicio de un estudiante, con sus actividades completadas y sus Turings disponibles](.github/readme/captura.png)
 
-## 🛠 Tecnologías utilizadas
-- **Frontend:** 
-  - React + JavaScript
-  - Tailwind CSS
-  - Componentes UI basados en Shadcn
-- **Backend:** 
-  - Firebase Authentication
-  - Firestore Database
+## <img src=".github/readme/icono-monedas.svg" alt="" width="30" align="top"> Qué es
 
-### 📦 Instalación
+El Turing (τ) es la moneda virtual de un curso. Los estudiantes la ganan al completar actividades y la gastan en beneficios como más tiempo para un proyecto o puntos en una calificación. La plataforma lleva las cuentas por el profesor. La desarrollé como servicio becario en el semestre agosto-diciembre de 2024.
 
-### Requisitos previos
-- Node.js v16+
-- npm v8+
-- Cuenta de Firebase
+## <img src=".github/readme/icono-estrella.svg" alt="" width="30" align="top"> Qué hace
 
+| <img src=".github/readme/icono-monedas.svg" alt="" width="40"> | Estudiantes | Profesores |
+|---|---|---|
+| **Ganar** | Registran una actividad al escanear su código QR | Crean actividades y generan su código QR |
+| **Gastar** | Canjean sus Turings en la tienda del grupo | Deciden qué se vende y cuánto cuesta |
+| **Seguir** | Ven su saldo, su historial y la tabla de puntajes | Crean grupos desde Excel o CSV y revisan el avance de cada estudiante |
 
-#### Configurar Firebase:
+## <img src=".github/readme/icono-grupo.svg" alt="" width="30" align="top"> Cómo funciona
 
-- Crea un proyecto en Firebase Console
-- Configura los servicios de Authentication y Firestore
+Es una aplicación de React sin servidor propio. Firebase se encarga de las cuentas y de los datos, y cada ruta comprueba si quien entra es estudiante o profesor.
 
-### 📦 Instalación Manual
+<a name="como-correrlo"></a>
 
-#### Pasos para la configuración
-1. Clonar el repositorio:
+## <img src=".github/readme/icono-terminal.svg" alt="" width="30" align="top"> Cómo correrlo
+
+Necesitas Node.js 16 o superior y un proyecto de Firebase con Authentication y Firestore activados.
+
 ```bash
 git clone https://github.com/ErickinSegura/Turings.git
 cd Turings
-```
-
-2. Instalar dependencias:
-
-```bash
 npm install
 ```
 
-3. Crea un archivo .env en la raíz del proyecto con tus credenciales de Firebase:
+Crea un archivo `.env` con los datos de tu proyecto de Firebase:
 
 ```env
-REACT_APP_FIREBASE_API_KEY=tu-api-key
-REACT_APP_FIREBASE_AUTH_DOMAIN=tu-domino.firebaseapp.com
-REACT_APP_FIREBASE_PROJECT_ID=tu-project-id
-REACT_APP_FIREBASE_STORAGE_BUCKET=tu-bucket.appspot.com
-REACT_APP_FIREBASE_MESSAGING_SENDER_ID=tu-sender-id
-REACT_APP_FIREBASE_APP_ID=tu-app-id
+REACT_APP_FIREBASE_API_KEY=
+REACT_APP_FIREBASE_AUTH_DOMAIN=
+REACT_APP_FIREBASE_PROJECT_ID=
+REACT_APP_FIREBASE_STORAGE_BUCKET=
+REACT_APP_FIREBASE_MESSAGING_SENDER_ID=
+REACT_APP_FIREBASE_APP_ID=
 ```
 
-
-4. Iniciar la aplicación:
+Y arranca la aplicación:
 
 ```bash
-npm run start
-```
- 
-## 📦 Instalación por Script
-#### Pasos para la configuración
-
-Igualmente se puede utilizar el script de instalación para algunos sistemas de Linux (Arch, Debian, Ubuntu).
-
-1. Clonar el repositorio:
-```bash
-git clone https://github.com/ErickinSegura/Turings.git
-cd Turings
+npm start
 ```
 
-2. Darle los permisos necesarios al script `install.sh` para ejecutar la aplicación:
+Para instalarla en un servidor con Arch, Debian o Ubuntu, usa `install.sh`. Después, `start.sh` la inicia con HTTPS en el puerto 8081 y `stop.sh` la detiene.
 
-```bash
-chmod +x install.sh
-./install.sh
-```
-
-3. Para iniciar la aplicación debemos de dar permisos utilizar el script `start.sh`, puedes verificar los logs en /var/www/turings/app.log:
-
-```bash
-chmod +x start.sh
-./start.sh
-```
-
-4. Para detener la aplicación debemos de dar permisos utilizar el script `stop.sh`:
-
-```bash
-chmod +x stop.sh
-./stop.sh
-```
-
-## 🤝 Cómo contribuir
-
-- Haz un fork del proyecto
-- Crea una rama para tu feature (git checkout -b feature/nueva-funcionalidad)
-- Realiza tus cambios y commitea (git commit -m 'Agrega nueva funcionalidad')
-- Haz push a la rama (git push origin feature/nueva-funcionalidad)
-- Abre un Pull 
-
-## 🐛 Reportar un problema
-
-Si encuentras algún error o tienes una sugerencia para mejorar la plataforma, sigue estos pasos:
-
-1. **Verifica si ya existe el problema**  
-   Busca en los [issues existentes](https://github.com/ErickinSegura/Turings/issues) para evitar duplicados
-
-2. **Crea un nuevo issue**  
-   Usa la plantilla adecuada:
-   - [Reporte de error](https://github.com/ErickinSegura/Turings/issues/new?template=bug_report.md)
-   - [Solicitud de función](https://github.com/ErickinSegura/Turings/new?template=feature_request.md)
-
-3. **Proporciona detalles completos**:
-   - Descripción clara del problema
-   - Pasos para reproducirlo
-   - Comportamiento esperado vs actual
-   - Capturas de pantalla (si aplica)
-   - Entorno (navegador, SO, versión de la app)
-
-**Ejemplo de buen reporte**:  
-```markdown
-## Descripción
-[Explicación clara del problema]
-
-## Pasos para reproducir
-1. Ir a '...'
-2. Hacer clic en '....'
-3. Ver error en '....'
-
-## Comportamiento esperado
-[Lo que debería suceder]
-
-## Ambiente
-- Dispositivo: [ej. iPhone 12]
-- SO: [ej. iOS 15.4]
-- Navegador: [ej. Chrome 101]
-- Versión de la app: [ej. 1.2.0]
-``` 
-
-### ⚠️ Importante:
-
-- Usa títulos descriptivos (ej: "Error al canjear Turings en móvil")
-
-- Etiqueta correctamente el issue (bug, mejora, feature, etc.)
-
-- Los issues no constructivos o sin suficiente información serán cerrados
-
-El equipo revisará tu reporte y responderá en un plazo máximo de 48 horas. ¡Gracias por ayudar a mejorar Turings! 🚀
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme/pie-oscuro.svg">
+  <img src=".github/readme/pie-claro.svg" alt="" width="100%">
+</picture>
+</p>
